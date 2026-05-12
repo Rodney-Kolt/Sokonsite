@@ -17,16 +17,14 @@ const vendorPains = [
 function PainCard({ icon, title, pains, delay }) {
   return (
     <AnimatedSection delay={delay}>
-      <div className="group relative bg-[#141920] border border-slate-800 rounded-2xl p-6 sm:p-8 hover:-translate-y-1 hover:border-slate-700 hover:shadow-xl hover:shadow-black/40 transition-all duration-300">
-        {/* Subtle top gradient line */}
+      <div className="group relative bg-[#141920] border border-slate-800 rounded-2xl p-5 sm:p-6 lg:p-8 hover:-translate-y-1 hover:border-slate-700 hover:shadow-xl hover:shadow-black/40 transition-all duration-300 h-full">
         <div className="absolute top-0 left-6 right-6 h-px bg-gradient-to-r from-transparent via-slate-700 to-transparent" />
-
-        <div className="text-3xl mb-4">{icon}</div>
-        <h3 className="font-heading text-xl font-bold text-slate-100 mb-4">{title}</h3>
-        <ul className="space-y-3">
+        <div className="text-2xl sm:text-3xl mb-3 sm:mb-4">{icon}</div>
+        <h3 className="font-heading text-lg sm:text-xl font-bold text-slate-100 mb-3 sm:mb-4">{title}</h3>
+        <ul className="space-y-2.5 sm:space-y-3">
           {pains.map((pain, i) => (
-            <li key={i} className="flex items-start gap-3">
-              <span className="text-base mt-0.5 flex-shrink-0">{pain.icon}</span>
+            <li key={i} className="flex items-start gap-2.5 sm:gap-3">
+              <span className="text-sm sm:text-base mt-0.5 flex-shrink-0">{pain.icon}</span>
               <span className="text-slate-400 text-sm leading-relaxed">{pain.text}</span>
             </li>
           ))}
@@ -38,14 +36,14 @@ function PainCard({ icon, title, pains, delay }) {
 
 export default function Problem() {
   return (
-    <section className="py-20 sm:py-28 relative">
+    <section className="py-16 sm:py-20 lg:py-28 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <AnimatedSection>
-          <div className="text-center mb-14">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-red-500/10 border border-red-500/20 text-red-400 text-sm font-medium mb-4">
+          <div className="text-center mb-10 sm:mb-14">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-red-500/10 border border-red-500/20 text-red-400 text-xs sm:text-sm font-medium mb-4">
               The Problem
             </div>
-            <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-100">
+            <h2 className="font-heading text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-slate-100">
               Local commerce shouldn't
               <br className="hidden sm:block" />
               <span className="gradient-text"> be this hard.</span>
@@ -53,19 +51,9 @@ export default function Problem() {
           </div>
         </AnimatedSection>
 
-        <div className="grid md:grid-cols-2 gap-6">
-          <PainCard
-            icon="🛒"
-            title="For Consumers"
-            pains={consumerPains}
-            delay={100}
-          />
-          <PainCard
-            icon="🏪"
-            title="For Vendors"
-            pains={vendorPains}
-            delay={200}
-          />
+        <div className="grid sm:grid-cols-2 gap-4 sm:gap-6">
+          <PainCard icon="🛒" title="For Consumers" pains={consumerPains} delay={100} />
+          <PainCard icon="🏪" title="For Vendors" pains={vendorPains} delay={200} />
         </div>
       </div>
     </section>
